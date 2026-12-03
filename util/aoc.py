@@ -1,8 +1,9 @@
 import re
-
-ints = lambda s: list(map(int, re.findall(r"-?\d+", s)))
-uints = lambda s: list(map(int, re.findall(r"\d+", s)))
-digits = lambda s: list(map(int, re.findall(r"\d", s)))
+iint = lambda s: map(int, re.search(r'-?\d+', s))
+iuint = lambda s: map(int, re.search(r'\d+', s))
+ints = lambda s: list(map(int, re.findall(r'-?\d+', s)))
+uints = lambda s: list(map(int, re.findall(r'\d+', s)))
+digits = lambda s: list(map(int, re.findall(r'\d', s)))
 
 valid = lambda node, grid: 0 <= node[0] < len(grid) and 0 <= node[1] < len(grid[0])
 
@@ -17,8 +18,8 @@ def lines(path = None):
         path = f'input/day{day:0>2}.txt'
     return [line.rstrip() for line in open(path).readlines()]
 
-def grid(dir = 'input'):
-    return [list(line) for line in lines(dir)]
+def grid(path = None):
+    return [list(line) for line in lines(path)]
 
 def post(year, day, part, answer):
     import requests
@@ -39,4 +40,4 @@ def post(year, day, part, answer):
         case text if 'You gave an answer too recently' in text:
             print('too soon')
         case _:
-            print('unknown response. star already given?')
+            print('unknown response. invalid submission?')
