@@ -25,12 +25,12 @@ for a in trees:
         dx2, dy2 = ax + ty, ay - tx; d2 = (dx2, dy2)
 
         if all(cd in trees for cd in (c1, d1)):
-            if not (tx and ty):
+            if 0 in (tx, ty):
                 squares.add(frozenset((a, b, c1, d1)))
             rotsquares.add(frozenset((a, b, c1, d1)))
             continue
         if all(cd in trees for cd in (c2, d2)):
-            if not (tx and ty):
+            if 0 in (tx, ty):
                 squares.add(frozenset((a, b, c2, d2)))
             rotsquares.add(frozenset((a, b, c2, d2)))
             continue
