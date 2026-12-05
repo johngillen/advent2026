@@ -4,7 +4,7 @@ from itertools import permutations
 part1 = 0
 part2 = 0
 
-line = aoc.lines()[0]
+line = aoc.line('input/day02.txt')
 
 def distcalc(program):
     wheel = 'roygbvroygbv'
@@ -17,13 +17,8 @@ def distcalc(program):
         pos = char
     return dist
 
-maxdist = 0
-for perm in permutations('roygbv'):
-    tmp = distcalc(sorted(line, key=perm.index))
-    if tmp > maxdist: maxdist = tmp
-
 part1 = distcalc(line)
-part2 = maxdist
+part2 = max(distcalc(sorted(line, key=p.index)) for p in permutations('roygbv'))
 
 print(f'part 1: {part1}')
 # aoc.post(2026, 2, 1, part1)

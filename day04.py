@@ -4,6 +4,8 @@ from collections import defaultdict
 part1 = 0
 part2 = 0
 
+lines = aoc.lines('input/day04.txt')
+
 complexity = lambda s: len(set(c for c in s if c in 'roygbv'))
 
 def solve(barcode):
@@ -12,9 +14,8 @@ def solve(barcode):
             return m
     return len(barcode)
 
-
-part1 = sum(solve(line) for line in aoc.lines())
-part2 = solve(''.join(aoc.lines()))
+part1 = sum(solve(line) for line in lines)
+part2 = solve(''.join(lines))
 
 print(f'part 1: {part1}')
 # aoc.post(2026, 4, 1, part1)

@@ -4,7 +4,7 @@ from itertools import product
 part1 = 0
 part2 = 0
 
-buttons = [button.strip('[]') for button in aoc.line().split()]
+buttons = [button[1:-1] for button in aoc.line('input/day05.txt').split()]
 
 unknown = {0}
 seen = {0}
@@ -27,7 +27,6 @@ for _ in range(3):
         push(button, number) for button in buttons for number in unknown
     } - seen
     seen |= unknown
-
 part1 = sum(seen)
 
 while unknown:
@@ -36,7 +35,6 @@ while unknown:
         if push(button, number) < 10000
     } - seen
     seen |= unknown
-
 part2 = sum(seen)
 
 print(f'part 1: {part1}')

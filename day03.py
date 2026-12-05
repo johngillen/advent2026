@@ -7,15 +7,14 @@ trees = set()
 squares = set()
 rotsquares = set()
 
-grid = aoc.grid()
+grid = aoc.grid('input/day03.txt')
 for x, row in enumerate(grid):
     for y, char in enumerate(row):
         if char == '#':
             trees.add((x, y))
 
 for a in trees:
-    for b in trees:
-        if b is a: continue
+    for b in trees - {a}:
         ax, ay = a
         bx, by = b
         tx, ty = bx - ax, by - ay
@@ -24,16 +23,11 @@ for a in trees:
         cx2, cy2 = bx + ty, by - tx; c2 = (cx2, cy2)
         dx2, dy2 = ax + ty, ay - tx; d2 = (dx2, dy2)
 
-        if all(cd in trees for cd in (c1, d1)):
-            if 0 in (tx, ty):
-                squares.add(frozenset((a, b, c1, d1)))
-            rotsquares.add(frozenset((a, b, c1, d1)))
-            continue
-        if all(cd in trees for cd in (c2, d2)):
-            if 0 in (tx, ty):
-                squares.add(frozenset((a, b, c2, d2)))
-            rotsquares.add(frozenset((a, b, c2, d2)))
-            continue
+        for abcd in ((a, b, c1, d1), (a, b, c2, d2)):
+            if all(p in trees for p in abcd):
+                if 0 in (tx, ty): squares.add(frozenset(abcd))
+                rotsquares.add(frozenset(abcd))
+            break
 
 part1 = len(squares)
 part2 = len(rotsquares)
