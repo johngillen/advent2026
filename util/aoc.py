@@ -1,4 +1,5 @@
 import re
+
 iint = lambda s: map(int, re.search(r'-?\d+', s))
 iuint = lambda s: map(int, re.search(r'\d+', s))
 ints = lambda s: list(map(int, re.findall(r'-?\d+', s)))
@@ -17,6 +18,9 @@ def lines(path = None):
                     datetime.now(timezone(timedelta(hours=-5))).day
         path = f'input/day{day:0>2}.txt'
     return [line.rstrip() for line in open(path).readlines()]
+
+def line(path = None):
+    return lines(path)[0]
 
 def grid(path = None):
     return [list(line) for line in lines(path)]
