@@ -13,8 +13,8 @@ def solve(barcode):
     return len(barcode)
 
 
-part1 = sum(solve(line) for line in aoc.lines('input/day04.txt'))
-part2 = solve(''.join(aoc.lines('input/day04.txt')))
+part1 = sum(solve(line) for line in aoc.lines())
+part2 = solve(''.join(aoc.lines()))
 
 print(f'part 1: {part1}')
 # aoc.post(2026, 4, 1, part1)
