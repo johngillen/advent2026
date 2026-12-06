@@ -7,6 +7,9 @@ uints = lambda s: list(map(int, re.findall(r'\d+', s)))
 digits = lambda s: list(map(int, re.findall(r'\d', s)))
 
 valid = lambda node, grid: 0 <= node[0] < len(grid) and 0 <= node[1] < len(grid[0])
+manhattan = lambda a, b: abs(a[0] - b[0]) + abs(a[1] - b[1])
+rotgrid = lambda grid: zip(*grid[::-1])
+flipgrid = lambda grid: grid[::-1]
 
 COMPASS4 = [(0, 1), (1, 0), (0, -1), (-1, 0)]
 COMPASS8 = [(0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0), (-1, 1)]
