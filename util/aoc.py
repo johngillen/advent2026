@@ -1,10 +1,11 @@
 import re
 
-iint = lambda s: map(int, re.search(r'-?\d+', s))
-iuint = lambda s: map(int, re.search(r'\d+', s))
 ints = lambda s: list(map(int, re.findall(r'-?\d+', s)))
 uints = lambda s: list(map(int, re.findall(r'\d+', s)))
 digits = lambda s: list(map(int, re.findall(r'\d', s)))
+
+iint = lambda s: ints(s)[0]
+iuint = lambda s: uints(s)[0]
 
 valid = lambda node, grid: 0 <= node[0] < len(grid) and 0 <= node[1] < len(grid[0])
 manhattan = lambda a, b: abs(a[0] - b[0]) + abs(a[1] - b[1])
